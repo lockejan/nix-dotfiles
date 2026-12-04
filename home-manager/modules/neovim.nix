@@ -65,7 +65,7 @@ let
 
   devopsPackages = with pkgsUnstable; [
     dockerfile-language-server
-    hadolint
+    pkgs.hadolint # unstable: language-docker breaks on GHC 9.12 (time >=1.14)
     helm-ls
     terraform-ls
     yaml-language-server
@@ -85,7 +85,7 @@ let
 
   haskellPackages = with pkgsUnstable; [
     haskell-language-server
-    hadolint
+    pkgs.hadolint # unstable: language-docker breaks on GHC 9.12 (time >=1.14)
     hlint
     stylish-haskell
   ];
