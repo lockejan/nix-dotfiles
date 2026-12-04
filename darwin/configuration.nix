@@ -50,6 +50,16 @@ in
     };
   };
 
+  # nix-darwin restarts Dock with `killall Dock` after writing dock defaults.
+  # Dock exits 0 on SIGTERM and its launchd job only relaunches on a non-zero
+  # exit (KeepAlive.SuccessfulExit = false), so Dock (and Cmd-Tab, Mission
+  # Control) stays dead. Kickstart it via launchd; no-op if already running.
+  system.activationScripts.postActivation.text = ''
+    uid=$(id -u -- ${user})
+    for _ in 1 2 3 4 5; do pgrep -qxu "$uid" Dock || break; sleep 0.5; done
+    launchctl kickstart "gui/$uid/com.apple.Dock.agent" || true
+  '';
+
   networking.hostName = "${user}-machine";
 
   # programs.gnupg.agent.enable = true;
