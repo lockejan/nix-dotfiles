@@ -1,6 +1,5 @@
 { lib, pkgs, pkgsUnstable, ... }: {
   imports = [
-    ./hidden-bar.nix
     ./maccy.nix
   ];
   programs = {
@@ -12,18 +11,6 @@
     # Only use packages that ship the upstream-signed .app (check with
     # `codesign -dv`). Ad-hoc signed source builds get a new identity on every
     # update, which resets Accessibility grants, and some change the bundle ID.
-    # Mirrors the settings made in the app on 2026-10-19
-    hidden-bar = {
-      enable = true;
-      launchd.enable = true;
-      settings = {
-        areSeparatorsHidden = true;
-        alwaysHiddenSectionEnabled = false;
-        useFullStatusBarOnExpandEnabled = false;
-        isShowPreferences = false;
-      };
-      globalKey = { key = "H"; command = true; shift = true; };
-    };
 
     # Mirrors the settings made in the app on 2026-10-20
     maccy = {
