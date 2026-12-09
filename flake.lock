@@ -220,7 +220,8 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-nixos": "nixpkgs-nixos",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "tomighty": "tomighty"
       }
     },
     "systems": {
@@ -235,6 +236,27 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tomighty": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796828890,
+        "narHash": "sha256-DTXF5SqDKLhpv4dymBJNEnJN3nC800nJz5WHL8qhkIo=",
+        "owner": "lockejan",
+        "repo": "tomighty-osx",
+        "rev": "e106c3dbff11776f5f6beff1f122428431a6de10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lockejan",
+        "ref": "feat/apple-silicon-nix",
+        "repo": "tomighty-osx",
         "type": "github"
       }
     }

@@ -24,6 +24,11 @@
       url = "git+ssh://git@github.com/WEPA-digital/gitops-ui?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    tomighty = {
+      url = "github:lockejan/tomighty-osx/feat/apple-silicon-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, home-manager, darwin, ... }@inputs:

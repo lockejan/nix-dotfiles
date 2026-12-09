@@ -1,4 +1,8 @@
-{ lib, pkgs, pkgsUnstable, ... }: {
+{ inputs, lib, pkgs, pkgsUnstable, ... }:
+let
+  tomighty = inputs.tomighty.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
+{
   imports = [
     ./maccy.nix
   ];
@@ -47,6 +51,22 @@
         # updates come from nix
         auto-update = "off";
       };
+    };
+  };
+
+  # Pomodoro timer, built from my fork. Exception to the rule above: it is an
+  # ad-hoc signed source build. That is acceptable here because its hotkeys go
+  # through Carbon and need no Accessibility grant; the worst case after an
+  # update is re-allowing notifications.
+  home.packages = [ tomighty ];
+
+  # Start at login only. No KeepAlive, so Quit from the menu stays quit.
+  launchd.agents.tomighty = {
+    enable = true;
+    config = {
+      Program = "${tomighty}/Applications/Tomighty.app/Contents/MacOS/Tomighty";
+      ProcessType = "Interactive";
+      RunAtLoad = true;
     };
   };
 }
