@@ -32,7 +32,7 @@ let
     ruff
     basedpyright
     uv
-    (python312.withPackages (ps:
+    (python3.withPackages (ps:
       with ps; [
         # pynvim
         ipython
